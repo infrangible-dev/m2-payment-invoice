@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <infrangible_invoice>
+                <active>0</active>
+                <model>InfrangiblePaymentInvoiceFacade</model>
+                <title>Invoice</title>
+                <order_status>pending</order_status>
+                <payment_period>14</payment_period>
+                <allowspecific>0</allowspecific>
+                <min_paid_orders>0</min_paid_orders>
+                <same_address>0</same_address>
+                <create_invoice>0</create_invoice>
+                <send_invoice>1</send_invoice>
+                <group>offline</group>
+                <is_offline>1</is_offline>
+                <can_capture>1</can_capture>
+                <can_capture_partial>1</can_capture_partial>
+                <can_use_checkout>1</can_use_checkout>
+                <can_use_internal>1</can_use_internal>
+            </infrangible_invoice>
+        </payment>
+    </default>
+</config>

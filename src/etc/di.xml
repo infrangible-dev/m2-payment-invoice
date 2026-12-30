@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="InfrangiblePaymentInvoiceFacade" type="Magento\Payment\Model\Method\Adapter">
+        <arguments>
+            <argument name="code" xsi:type="const">Infrangible\PaymentInvoice\Model\Settings::CODE</argument>
+            <argument name="formBlockType" xsi:type="string">Magento\Payment\Block\Form</argument>
+            <argument name="infoBlockType" xsi:type="string">Infrangible\PaymentInvoice\Block\Info</argument>
+            <argument name="valueHandlerPool" xsi:type="object">InfrangiblePaymentInvoiceValueHandlerPool</argument>
+            <argument name="validatorPool" xsi:type="object">InfrangiblePaymentInvoiceValidatorPool</argument>
+            <argument name="commandPool" xsi:type="object">InfrangiblePaymentInvoiceCommandPool</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="InfrangiblePaymentInvoiceConfig" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="const">Infrangible\PaymentInvoice\Model\Settings::CODE</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="InfrangiblePaymentInvoiceValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">InfrangiblePaymentInvoiceConfig</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="InfrangiblePaymentInvoiceValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">InfrangiblePaymentInvoiceValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="InfrangiblePaymentInvoiceCountryValidator" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">InfrangiblePaymentInvoiceConfig</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="InfrangiblePaymentInvoiceValidatorPool" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">InfrangiblePaymentInvoiceCountryValidator</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="InfrangiblePaymentInvoiceCommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="capture" xsi:type="string">Magento\Payment\Gateway\Command\NullCommand</item>
+            </argument>
+        </arguments>
+    </virtualType>
+</config>
