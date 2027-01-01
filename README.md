@@ -55,11 +55,16 @@ Stores > Configuration > Sales > Payment Methods > Pay on Invoice. The payment m
 | Create Invoice with the Order          | Creates an open invoice                                          |
 | Send Invoice by Email                  | Sends the created invoice, if invoice emails are enabled         |
 
+## Hyvä
+
+Works in shops with a Hyvä theme that use the checkout of Magento, which Hyvä provides as
+[Luma checkout](https://github.com/hyva-themes/magento2-luma-checkout). Hyvä Checkout is not supported.
+
 ## Requirements
 
 - Magento Open Source or Adobe Commerce 2.4.6 or newer
 - PHP 8.1 or newer
-- A theme based on Luma; Hyvä Checkout needs its own template
+- A theme based on Luma, or a Hyvä theme with the checkout of Magento
 
 ## Installation
 
